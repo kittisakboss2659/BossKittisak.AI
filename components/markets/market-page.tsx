@@ -1,0 +1,119 @@
+"use client";
+import React, { useEffect, useState } from "react";
+import AssetCard, { type MarketAsset } from "./asset-card";
+import { useTranslation } from "../i18n/translation-provider";
+
+const TABS = [
+  { key: 'crypto', label: 'Crypto' },
+  { key: 'meme', label: 'Meme Coins' },
+  { key: 'us', label: 'US Stocks' },
+  { key: 'thai', label: 'Thai Stocks' },
+  { key: 'korea', label: 'Korea Stocks' },
+  { key: 'etfs', label: 'ETFs' },
+  { key: 'gold', label: 'Gold' },
+  { key: 'forex', label: 'Forex' },
+];
+
+type MarketResponse = {
+  topGainers: MarketAsset[];
+  topLosers: MarketAsset[];
+  mostActive: MarketAsset[];
+  trending: MarketAsset[];
+};
+
+export default function MarketPage(){
+  const { t } = useTranslation();
+  const [tab, setTab] = useState('crypto');
+  const [q, setQ] = useState('');
+  const [data, setData] = useState<MarketResponse | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(()=>{
+    let mounted = true;
+    fetch(`/api/markets?tab=${tab}&q=${encodeURIComponent(q)}`)
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Failed to load markets");
+        return response.json() as Promise<MarketResponse>;
+      })
+      .then(j=>{ if(mounted) setData(j); })
+      .catch((error: unknown)=>{ if(mounted) setError(error instanceof Error ? error.message : "Failed to load markets"); })
+      .finally(()=>{ if(mounted) setLoading(false); });
+    return ()=>{ mounted=false; }
+  },[tab,q]);
+
+  function viewAnalysis(symbol:string){
+    window.location.href = `/asset/${symbol.toLowerCase()}`;
+  }
+  async function addToWatchlist(asset: MarketAsset){
+    const response = await fetch("/api/watchlist", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: asset.name, symbol: asset.symbol, assetType: tab, lastPriceText: asset.price }),
+    });
+    if (response.status === 401) {
+      window.location.assign(`/login?next=${encodeURIComponent(window.location.pathname)}`);
+      return;
+    }
+    if (!response.ok) setError(t("portfolio.saveError"));
+  }
+
+  return (
+    <div className="p-6">
+      <div className="flex items-center justify-between mb-4">
+        <h1 className="text-2xl font-bold">{t('markets.title')}</h1>
+        <div className="flex items-center gap-2">
+          <label className="sr-only" htmlFor="markets-search">{t('markets.searchPlaceholder')}</label>
+          <input id="markets-search" value={q} onChange={(e)=>setQ(e.target.value)} placeholder={t('markets.searchPlaceholder')} className="bg-[#07111a] border border-[#12202b] px-3 py-2 rounded-md text-sm" />
+        </div>
+      </div>
+
+      <div className="flex gap-2 mb-4 flex-wrap" role="tablist" aria-label={t('markets.title')}>
+        {TABS.map(tb=> (
+          <button key={tb.key} onClick={()=>setTab(tb.key)} role="tab" aria-selected={tab===tb.key} className={`px-3 py-1 rounded-md text-sm ${tab===tb.key ? 'bg-[#0b8bff] text-black':'bg-[#081123] border border-[#1b2840]'}`}>{tb.label}</button>
+        ))}
+      </div>
+
+      {loading && <div className="py-8 text-center text-gray-400">Loading markets...</div>}
+      {error && <div className="py-8 text-center text-red-400">{error}</div>}
+
+      {data && (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div>
+            <h3 className="text-lg font-semibold mb-3">{t('markets.topGainers')}</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {data.topGainers.map((a)=> (
+                <AssetCard key={a.symbol} asset={a} onView={viewAnalysis} onAdd={addToWatchlist} />
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h3 className="text-lg font-semibold mb-3">{t('markets.topLosers')}</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {data.topLosers.map((a)=> (
+                <AssetCard key={a.symbol} asset={a} onView={viewAnalysis} onAdd={addToWatchlist} />
+              ))}
+            </div>
+
+            <h3 className="text-lg font-semibold mt-6 mb-3">{t('markets.mostActive')}</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {data.mostActive.map((a)=> (
+                <AssetCard key={`ma-${a.symbol}`} asset={a} onView={viewAnalysis} onAdd={addToWatchlist} />
+              ))}
+            </div>
+
+            <h3 className="text-lg font-semibold mt-6 mb-3">{t('markets.trending')}</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {data.trending.map((a)=> (
+                <AssetCard key={`tr-${a.symbol}`} asset={a} onView={viewAnalysis} onAdd={addToWatchlist} />
+              ))}
+            </div>
+
+          </div>
+        </div>
+      )}
+
+    </div>
+  );
+}
