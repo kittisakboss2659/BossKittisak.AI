@@ -5,7 +5,7 @@
 ```
 lib/ai/
   types.ts             Shared types: AIProvider interface, request/result shapes
-  gemini-client.ts      Low-level Gemini REST call: retry, timeout, rate-limit backoff, JSON output
+  gemini-client.ts      Wraps the official @google/genai SDK: retry, timeout, rate-limit backoff, JSON output
   prompt-builder.ts      Pure functions building the prompt text sent to Gemini
   context-builder.ts    Chat-only: detects real asset mentions, fetches live grounding data
   cache.ts              In-memory TTL cache for AI responses
@@ -45,11 +45,10 @@ generated one.
 
 ## Reliability (Phase 1 requirements)
 
-- **Retry:** up to 2 retries with exponential backoff on HTTP 429/5xx and on
-  a client-side timeout (`lib/ai/gemini-client.ts`).
-- **Timeout:** 15s hard timeout per request via `AbortSignal`.
-- **Rate-limit handling (upstream):** honors Gemini's `Retry-After` header
-  when present; otherwise exponential backoff.
+- **SDK:** the official `@google/genai` package (not a raw REST call) — `client.models.generateContent()` with `responseSchema`/`responseMimeType` for structured JSON output.
+- **Retry:** up to 2 retries with exponential backoff on HTTP 429/5xx, detected via the SDK's own `ApiError.status`, and on a client-side timeout (`lib/ai/gemini-client.ts`).
+- **Timeout:** 15s hard timeout per request, enforced both via the SDK's `httpOptions.timeout` and a matching `AbortController`.
+- **Rate-limit handling (upstream):** exponential backoff on any `ApiError` with `status === 429` or `>= 500`.
 - **Rate-limit handling (this app's own public endpoints):** `/api/ai-chat`
   is unauthenticated and calls a metered external API, so it's independently
   rate-limited per caller (10 requests/60s, keyed by user ID when signed in

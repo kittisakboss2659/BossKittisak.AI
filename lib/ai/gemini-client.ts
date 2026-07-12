@@ -1,8 +1,8 @@
 import "server-only";
+import { GoogleGenAI, ApiError } from "@google/genai";
 import { aiHealthTracker } from "@/lib/ai/health";
 
 const GEMINI_MODEL = "gemini-2.5-flash";
-const GEMINI_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
 const REQUEST_TIMEOUT_MS = 15_000;
 const MAX_RETRIES = 2;
 const BASE_BACKOFF_MS = 500;
@@ -23,12 +23,26 @@ function sleep(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-/** Low-level Gemini 2.5 Flash call: structured JSON output via
- * responseSchema, bounded retry with exponential backoff on 429/5xx, and a
- * hard request timeout. Throws GeminiError on exhausted retries or a
- * non-retryable failure — callers (lib/integrations/ai-provider.ts) are
- * responsible for catching this and falling back to a deterministic result,
- * never fabricating a substitute AI response. */
+let cachedClient: { key: string; client: GoogleGenAI } | null = null;
+
+/** One client instance per API key, reused across calls in the same process
+ * (the SDK recommends this over constructing a new client per request). */
+function getClient(apiKey: string): GoogleGenAI {
+  if (!cachedClient || cachedClient.key !== apiKey) {
+    cachedClient = { key: apiKey, client: new GoogleGenAI({ apiKey }) };
+  }
+  return cachedClient.client;
+}
+
+/** Low-level Gemini 2.5 Flash call via the official `@google/genai` SDK:
+ * structured JSON output via `responseSchema`, bounded retry with
+ * exponential backoff on HTTP 429/5xx (via the SDK's own `ApiError.status`)
+ * and on a client-side timeout, and a hard request timeout enforced both by
+ * the SDK's `httpOptions.timeout` and a matching `AbortController`. Throws
+ * on exhausted retries or a non-retryable failure — callers
+ * (lib/integrations/ai-provider.ts) are responsible for catching this and
+ * falling back to a deterministic result, never fabricating a substitute AI
+ * response. */
 export async function callGeminiJson<T>(params: {
   apiKey: string;
   systemInstruction: string;
@@ -36,6 +50,7 @@ export async function callGeminiJson<T>(params: {
   responseSchema: Record<string, unknown>;
 }): Promise<T> {
   const { apiKey, systemInstruction, contents, responseSchema } = params;
+  const client = getClient(apiKey);
   let lastError: unknown;
 
   for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
@@ -43,56 +58,47 @@ export async function callGeminiJson<T>(params: {
     const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
     try {
-      const response = await fetch(`${GEMINI_ENDPOINT}?key=${encodeURIComponent(apiKey)}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        signal: controller.signal,
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: systemInstruction }] },
-          contents,
-          generationConfig: {
-            responseMimeType: "application/json",
-            responseSchema,
-            temperature: 0.4,
-          },
-        }),
+      const response = await client.models.generateContent({
+        model: GEMINI_MODEL,
+        contents,
+        config: {
+          systemInstruction,
+          responseMimeType: "application/json",
+          responseSchema,
+          temperature: 0.4,
+          abortSignal: controller.signal,
+          httpOptions: { timeout: REQUEST_TIMEOUT_MS },
+        },
       });
 
-      if (response.status === 429 || response.status >= 500) {
-        const retryAfter = response.headers.get("retry-after");
-        const waitMs = retryAfter ? Number(retryAfter) * 1000 : BASE_BACKOFF_MS * 2 ** attempt;
-        lastError = new GeminiError(`Gemini returned ${response.status}`, true);
-        if (attempt < MAX_RETRIES) {
-          await sleep(waitMs);
-          continue;
-        }
-        throw lastError;
-      }
-
-      if (!response.ok) {
-        const body = await response.text().catch(() => "");
-        throw new GeminiError(`Gemini request failed: ${response.status} ${body.slice(0, 200)}`, false);
-      }
-
-      const payload = (await response.json()) as {
-        candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
-        usageMetadata?: { totalTokenCount?: number };
-      };
-      const text = payload.candidates?.[0]?.content?.parts?.[0]?.text;
+      const text = response.text;
       if (!text) throw new GeminiError("Gemini returned no content", false);
 
       const parsed = JSON.parse(text) as T;
-      aiHealthTracker.recordSuccess(`Gemini call succeeded (attempt ${attempt + 1})`, payload.usageMetadata?.totalTokenCount);
+      aiHealthTracker.recordSuccess(`Gemini call succeeded (attempt ${attempt + 1})`, response.usageMetadata?.totalTokenCount);
       return parsed;
     } catch (error) {
       lastError = error;
+
       if (error instanceof DOMException && error.name === "AbortError") {
         lastError = new GeminiError("Gemini request timed out", true);
         if (attempt < MAX_RETRIES) {
           await sleep(BASE_BACKOFF_MS * 2 ** attempt);
           continue;
         }
+        break;
       }
+
+      if (error instanceof ApiError) {
+        const retryable = error.status === 429 || error.status >= 500;
+        lastError = new GeminiError(`Gemini returned ${error.status}: ${error.message}`, retryable);
+        if (retryable && attempt < MAX_RETRIES) {
+          await sleep(BASE_BACKOFF_MS * 2 ** attempt);
+          continue;
+        }
+        break;
+      }
+
       if (error instanceof GeminiError && error.retryable && attempt < MAX_RETRIES) {
         await sleep(BASE_BACKOFF_MS * 2 ** attempt);
         continue;
