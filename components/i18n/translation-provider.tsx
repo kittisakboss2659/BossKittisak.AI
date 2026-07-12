@@ -80,14 +80,14 @@ export function LanguageSwitcher() {
   ];
 
   return (
-    <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 p-1">
+    <div className="flex items-center gap-2 rounded-full border border-slate-900/[0.08] bg-slate-900/[0.03] p-1">
       {languages.map((language) => (
         <button
           key={language.code}
           type="button"
           onClick={() => setLocale(language.code)}
           className={`rounded-full px-3 py-1.5 text-sm transition-colors ${
-            locale === language.code ? "bg-gradient-to-r from-neon-pink to-neon-blue text-white" : "text-zinc-400 hover:text-white"
+            locale === language.code ? "bg-gradient-to-r from-neon-pink to-neon-blue text-white" : "text-slate-500 hover:text-slate-900"
           }`}
         >
           {language.label}

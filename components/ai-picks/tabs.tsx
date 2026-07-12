@@ -20,7 +20,7 @@ export function Tabs<T extends string>({
           role="tab"
           aria-selected={activeKey === it.key}
           className={`rounded-full px-4 py-2 text-sm font-medium transition-all ${
-            activeKey === it.key ? "bg-gradient-to-r from-neon-pink to-neon-blue text-white" : "bg-white/3 text-zinc-300 hover:bg-white/5"
+            activeKey === it.key ? "bg-gradient-to-r from-neon-pink to-neon-blue text-white" : "bg-slate-900/[0.02] text-slate-700 hover:bg-slate-900/[0.04]"
           }`}
         >
           {it.label}

@@ -47,70 +47,70 @@ export function AISettingsDashboard() {
           ]}
         />
         <p className="text-sm font-semibold uppercase tracking-[0.24em] text-neon-blue">Operations · Super Admin</p>
-        <h1 className="mt-2 text-3xl font-bold text-white">{t("adminAI.title")}</h1>
-        <p className="mt-2 text-sm text-zinc-400">{t("adminAI.subtitle")}</p>
+        <h1 className="mt-2 text-3xl font-bold text-slate-900">{t("adminAI.title")}</h1>
+        <p className="mt-2 text-sm text-slate-500">{t("adminAI.subtitle")}</p>
 
-        {error ? <p role="alert" className="mt-6 rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-200">{error}</p> : null}
-        {!data && !error ? <div className="mt-8 h-64 animate-pulse rounded-3xl bg-white/5" /> : null}
+        {error ? <p role="alert" className="mt-6 rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-600">{error}</p> : null}
+        {!data && !error ? <div className="mt-8 h-64 animate-pulse rounded-3xl bg-slate-900/[0.03]" /> : null}
 
         {data ? (
           <div className="mt-8 space-y-6">
             <div className="glass-card p-6">
               <div className="flex items-center gap-2">
-                {data.configured ? <CheckCircle2 className="h-5 w-5 text-emerald-400" /> : <XCircle className="h-5 w-5 text-zinc-500" />}
-                <p className="font-semibold text-white">{data.provider}</p>
-                <span className={`ml-auto rounded-full px-3 py-1 text-xs font-semibold ${data.configured ? "bg-emerald-500/10 text-emerald-300" : "bg-white/5 text-zinc-400"}`}>
+                {data.configured ? <CheckCircle2 className="h-5 w-5 text-emerald-600" /> : <XCircle className="h-5 w-5 text-slate-500" />}
+                <p className="font-semibold text-slate-900">{data.provider}</p>
+                <span className={`ml-auto rounded-full px-3 py-1 text-xs font-semibold ${data.configured ? "bg-emerald-500/10 text-emerald-600" : "bg-slate-900/[0.03] text-slate-500"}`}>
                   {data.configured ? t("adminIntegrations.configured") : t("adminIntegrations.notConfigured")}
                 </span>
               </div>
-              <p className="mt-3 text-sm text-zinc-400">{t("adminAI.keyHint")}</p>
-              <p className="mt-1 text-xs text-zinc-500">{t("adminIntegrations.required")}: GEMINI_API_KEY</p>
+              <p className="mt-3 text-sm text-slate-500">{t("adminAI.keyHint")}</p>
+              <p className="mt-1 text-xs text-slate-500">{t("adminIntegrations.required")}: GEMINI_API_KEY</p>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div className="glass-card p-5">
-                <p className="text-xs uppercase tracking-wide text-zinc-500">{t("adminAI.requests")}</p>
-                <p className="mt-2 text-2xl font-bold text-white">{data.health.requestCount}</p>
+                <p className="text-xs uppercase tracking-wide text-slate-500">{t("adminAI.requests")}</p>
+                <p className="mt-2 text-2xl font-bold text-slate-900">{data.health.requestCount}</p>
               </div>
               <div className="glass-card p-5">
-                <p className="text-xs uppercase tracking-wide text-zinc-500">{t("adminAI.errors")}</p>
-                <p className="mt-2 text-2xl font-bold text-white">{data.health.errorCount}</p>
+                <p className="text-xs uppercase tracking-wide text-slate-500">{t("adminAI.errors")}</p>
+                <p className="mt-2 text-2xl font-bold text-slate-900">{data.health.errorCount}</p>
               </div>
               <div className="glass-card p-5">
-                <p className="text-xs uppercase tracking-wide text-zinc-500">{t("adminAI.tokensUsed")}</p>
-                <p className="mt-2 text-2xl font-bold text-white">{data.health.totalTokens.toLocaleString()}</p>
+                <p className="text-xs uppercase tracking-wide text-slate-500">{t("adminAI.tokensUsed")}</p>
+                <p className="mt-2 text-2xl font-bold text-slate-900">{data.health.totalTokens.toLocaleString()}</p>
               </div>
               <div className="glass-card p-5">
-                <p className="text-xs uppercase tracking-wide text-zinc-500">{t("adminAI.cacheSize")}</p>
-                <p className="mt-2 text-2xl font-bold text-white">{data.cache.size}</p>
-                <p className="mt-1 text-xs text-zinc-500">{data.cache.hits} {t("adminAI.hits")} · {data.cache.misses} {t("adminAI.misses")}</p>
+                <p className="text-xs uppercase tracking-wide text-slate-500">{t("adminAI.cacheSize")}</p>
+                <p className="mt-2 text-2xl font-bold text-slate-900">{data.cache.size}</p>
+                <p className="mt-1 text-xs text-slate-500">{data.cache.hits} {t("adminAI.hits")} · {data.cache.misses} {t("adminAI.misses")}</p>
               </div>
             </div>
 
             <div className="glass-card p-6">
-              <p className="font-semibold text-white">{t("adminAI.health")}</p>
+              <p className="font-semibold text-slate-900">{t("adminAI.health")}</p>
               <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-2">
                 <div>
-                  <dt className="text-zinc-500">{t("adminAI.lastSuccess")}</dt>
-                  <dd className="text-zinc-300">{data.health.lastSuccessAt ? new Date(data.health.lastSuccessAt).toLocaleString("en-US") : "—"}</dd>
+                  <dt className="text-slate-500">{t("adminAI.lastSuccess")}</dt>
+                  <dd className="text-slate-700">{data.health.lastSuccessAt ? new Date(data.health.lastSuccessAt).toLocaleString("en-US") : "—"}</dd>
                 </div>
                 <div>
-                  <dt className="text-zinc-500">{t("adminAI.lastError")}</dt>
-                  <dd className="text-zinc-300">{data.health.lastErrorAt ? new Date(data.health.lastErrorAt).toLocaleString("en-US") : "—"}</dd>
+                  <dt className="text-slate-500">{t("adminAI.lastError")}</dt>
+                  <dd className="text-slate-700">{data.health.lastErrorAt ? new Date(data.health.lastErrorAt).toLocaleString("en-US") : "—"}</dd>
                 </div>
               </dl>
-              {data.health.lastError && <p className="mt-3 text-xs text-rose-300">{data.health.lastError}</p>}
+              {data.health.lastError && <p className="mt-3 text-xs text-rose-600">{data.health.lastError}</p>}
             </div>
 
             <div className="glass-card p-6">
-              <p className="font-semibold text-white">{t("adminAI.logs")}</p>
+              <p className="font-semibold text-slate-900">{t("adminAI.logs")}</p>
               {data.health.recentLogs.length === 0 ? (
-                <p className="mt-3 text-sm text-zinc-500">{t("adminAI.noLogs")}</p>
+                <p className="mt-3 text-sm text-slate-500">{t("adminAI.noLogs")}</p>
               ) : (
                 <ul className="mt-3 space-y-2 text-sm">
                   {data.health.recentLogs.map((log, index) => (
-                    <li key={index} className={log.level === "error" ? "text-rose-300" : "text-zinc-400"}>
-                      <span className="text-xs text-zinc-600">{new Date(log.at).toLocaleTimeString("en-US")}</span> — {log.message}
+                    <li key={index} className={log.level === "error" ? "text-rose-600" : "text-slate-500"}>
+                      <span className="text-xs text-slate-400">{new Date(log.at).toLocaleTimeString("en-US")}</span> — {log.message}
                     </li>
                   ))}
                 </ul>

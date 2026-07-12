@@ -19,10 +19,10 @@ export default function PasswordStrength({ value }:{ value:string }){
   const colors = ['bg-red-500','bg-orange-400','bg-yellow-400','bg-green-400','bg-green-600'];
   return (
     <div className="mt-2">
-      <div className="h-2 w-full bg-white/5 rounded overflow-hidden">
+      <div className="h-2 w-full bg-slate-900/[0.03] rounded overflow-hidden">
         <div className={`h-2 ${colors[score]} rounded`} style={{ width: `${(score+1)*20}%` }} />
       </div>
-      <div className="text-xs text-zinc-400 mt-1">{labels[score]}</div>
+      <div className="text-xs text-slate-500 mt-1">{labels[score]}</div>
     </div>
   );
 }

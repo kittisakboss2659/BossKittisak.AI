@@ -18,14 +18,14 @@ export function SummaryCard({ title, summary, strengths = [], risksList = [], bu
   return (
     <div className="glass-card p-6">
       <div className="flex items-center justify-between gap-2">
-        <h3 className="text-lg font-semibold text-white">{title === "AI Summary" ? t("asset.aiSummary") : title}</h3>
+        <h3 className="text-lg font-semibold text-slate-900">{title === "AI Summary" ? t("asset.aiSummary") : title}</h3>
         {aiAvailable === false && (
-          <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-zinc-500">
+          <span className="rounded-full border border-slate-900/[0.08] bg-slate-900/[0.03] px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-slate-500">
             {t("asset.aiUnavailableBadge")}
           </span>
         )}
       </div>
-      <p className="mt-3 text-sm leading-7 text-zinc-400">{summary}</p>
+      <p className="mt-3 text-sm leading-7 text-slate-500">{summary}</p>
 
       {recommendation && (
         <p className="mt-3 text-sm font-medium text-neon-blue">{t("asset.recommendation")}: {recommendation}</p>
@@ -33,8 +33,8 @@ export function SummaryCard({ title, summary, strengths = [], risksList = [], bu
 
       {(bullCase.length > 0 || strengths.length > 0) && (
         <div className="mt-4">
-          <h4 className="text-sm font-medium text-emerald-300">{t("asset.strengths")}</h4>
-          <ul className="mt-2 list-inside list-disc text-sm text-zinc-400">
+          <h4 className="text-sm font-medium text-emerald-600">{t("asset.strengths")}</h4>
+          <ul className="mt-2 list-inside list-disc text-sm text-slate-500">
             {[...bullCase, ...strengths].map((s) => (
               <li key={s}>{s}</li>
             ))}
@@ -44,8 +44,8 @@ export function SummaryCard({ title, summary, strengths = [], risksList = [], bu
 
       {(bearCase.length > 0 || risksList.length > 0) && (
         <div className="mt-4">
-          <h4 className="text-sm font-medium text-rose-300">{t("asset.risks")}</h4>
-          <ul className="mt-2 list-inside list-disc text-sm text-zinc-400">
+          <h4 className="text-sm font-medium text-rose-600">{t("asset.risks")}</h4>
+          <ul className="mt-2 list-inside list-disc text-sm text-slate-500">
             {[...bearCase, ...risksList].map((r) => (
               <li key={r}>{r}</li>
             ))}
@@ -56,7 +56,7 @@ export function SummaryCard({ title, summary, strengths = [], risksList = [], bu
       {catalysts.length > 0 && (
         <div className="mt-4">
           <h4 className="text-sm font-medium text-amber-300">{t("asset.catalysts")}</h4>
-          <ul className="mt-2 list-inside list-disc text-sm text-zinc-400">
+          <ul className="mt-2 list-inside list-disc text-sm text-slate-500">
             {catalysts.map((c) => (
               <li key={c}>{c}</li>
             ))}

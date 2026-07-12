@@ -88,12 +88,12 @@ export function ScannerPage() {
         <PageToolbar items={[{ label: t("nav.dashboard"), href: "/dashboard" }, { label: t("scanner.title"), href: "/scanner" }]} />
         <div className="mb-6 flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-white">{t("scanner.title")}</h1>
-            <p className="mt-1 text-sm text-zinc-400">{t("scanner.loading")}</p>
+            <h1 className="text-2xl font-bold text-slate-900">{t("scanner.title")}</h1>
+            <p className="mt-1 text-sm text-slate-500">{t("scanner.loading")}</p>
           </div>
 
           <div className="flex items-center gap-3">
-            <select value={sort} onChange={(e) => setSort(e.target.value)} className="rounded-2xl border border-white/10 bg-white/3 px-3 py-2 text-sm text-white">
+            <select value={sort} onChange={(e) => setSort(e.target.value)} className="rounded-2xl border border-slate-900/[0.08] bg-slate-900/[0.02] px-3 py-2 text-sm text-slate-900">
               <option value="highestAi">{t("scanner.sort.highestAi")}</option>
               <option value="highestMomentum">{t("scanner.sort.highestMomentum")}</option>
               <option value="lowestRisk">{t("scanner.sort.lowestRisk")}</option>
@@ -106,7 +106,7 @@ export function ScannerPage() {
         <div className="mb-4">
           <div className="flex flex-wrap gap-2" role="tablist" aria-label={t("scanner.title")}>
             {assetTypes.map((a) => (
-              <button key={a.key} onClick={() => setType(a.key)} role="tab" aria-selected={type === a.key} className={`rounded-full px-3 py-2 text-sm ${type === a.key ? "bg-gradient-to-r from-neon-pink to-neon-blue text-white" : "bg-white/3 text-zinc-300"}`}>
+              <button key={a.key} onClick={() => setType(a.key)} role="tab" aria-selected={type === a.key} className={`rounded-full px-3 py-2 text-sm ${type === a.key ? "bg-gradient-to-r from-neon-pink to-neon-blue text-white" : "bg-slate-900/[0.02] text-slate-700"}`}>
                 {a.label}
               </button>
             ))}
@@ -116,18 +116,18 @@ export function ScannerPage() {
         <div className="mb-6">
           <div className="flex gap-2" role="tablist" aria-label={t("scanner.periods.today")}>
             {periods.map((p) => (
-              <button key={p} onClick={() => setPeriod(p)} role="tab" aria-selected={period === p} className={`rounded-full px-3 py-2 text-sm ${period === p ? "bg-gradient-to-r from-neon-pink to-neon-blue text-white" : "bg-white/3 text-zinc-300"}`}>
+              <button key={p} onClick={() => setPeriod(p)} role="tab" aria-selected={period === p} className={`rounded-full px-3 py-2 text-sm ${period === p ? "bg-gradient-to-r from-neon-pink to-neon-blue text-white" : "bg-slate-900/[0.02] text-slate-700"}`}>
                 {p === "today" ? t("scanner.periods.today") : p === "7d" ? t("scanner.periods.7d") : p === "30d" ? t("scanner.periods.30d") : t("scanner.periods.90d")}
               </button>
             ))}
           </div>
         </div>
 
-        {loading && <div className="text-zinc-400">{t("scanner.loading")}</div>}
+        {loading && <div className="text-slate-500">{t("scanner.loading")}</div>}
         {error && <div className="text-rose-400">{error}</div>}
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {!loading && picks.length === 0 && <div className="text-zinc-500">{t("scanner.noData")}</div>}
+          {!loading && picks.length === 0 && <div className="text-slate-500">{t("scanner.noData")}</div>}
           {picks.map((p) => (
             <PickCard key={p.symbol} pick={p} onWatch={addWatch} />
           ))}

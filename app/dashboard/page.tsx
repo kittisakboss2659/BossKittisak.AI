@@ -138,7 +138,7 @@ export default function DashboardPage() {
               <div className="mb-4 flex items-end justify-between gap-3">
                 <div>
                   <p className="text-sm font-semibold uppercase tracking-[0.24em] text-neon-blue">Market Pulse</p>
-                  <h2 className="mt-1 text-2xl font-semibold text-white">Cross-market overview</h2>
+                  <h2 className="mt-1 text-2xl font-semibold text-slate-900">Cross-market overview</h2>
                 </div>
                 <span className="rounded-full border border-neon-blue/20 bg-neon-blue/10 px-3 py-1 text-sm text-neon-blue">
                   {loading ? "Loading live feed" : "Updated live"}
@@ -146,13 +146,13 @@ export default function DashboardPage() {
               </div>
 
               {error ? (
-                <div className="mb-6 rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+                <div className="mb-6 rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-600">
                   {error}
                 </div>
               ) : null}
 
               {!error && data && data.unavailable.length > 0 ? (
-                <div className="mb-6 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">
+                <div className="mb-6 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-700">
                   Some data sources are temporarily unavailable ({data.unavailable.join(", ")}). Showing partial live data.
                 </div>
               ) : null}
@@ -175,24 +175,24 @@ export default function DashboardPage() {
                         {
                           header: "Asset",
                           accessor: "name" as const,
-                          className: "font-semibold text-white",
+                          className: "font-semibold text-slate-900",
                           render: (_value, item) => (
                             <div>
                               <p>{item.name}</p>
-                              <p className="text-xs text-zinc-500">{item.symbol}</p>
+                              <p className="text-xs text-slate-500">{item.symbol}</p>
                             </div>
                           ),
                         },
                         {
                           header: "Price",
                           accessor: "price" as const,
-                          className: "font-mono text-zinc-200",
+                          className: "font-mono text-slate-800",
                         },
                         {
                           header: "24h",
                           accessor: "change" as const,
                           render: (value) => (
-                            <span className={Number(value) >= 0 ? "text-emerald-400" : "text-red-400"}>
+                            <span className={Number(value) >= 0 ? "text-emerald-600" : "text-red-600"}>
                               {Number(value) >= 0 ? "+" : ""}
                               {value}%
                             </span>
@@ -201,12 +201,12 @@ export default function DashboardPage() {
                         {
                           header: "Market Cap",
                           accessor: "marketCap" as const,
-                          className: "text-zinc-400",
+                          className: "text-slate-500",
                         },
                         {
                           header: "Volume",
                           accessor: "volume" as const,
-                          className: "text-zinc-400",
+                          className: "text-slate-500",
                         },
                       ]}
                       rows={data.coins}
@@ -214,7 +214,7 @@ export default function DashboardPage() {
                     {data.sentiment ? (
                       <AiSentimentCard data={data.sentiment} />
                     ) : (
-                      <div className="glass-card flex items-center justify-center p-6 text-sm text-zinc-500">Sentiment data unavailable</div>
+                      <div className="glass-card flex items-center justify-center p-6 text-sm text-slate-500">Sentiment data unavailable</div>
                     )}
                   </div>
 
@@ -226,24 +226,24 @@ export default function DashboardPage() {
                         {
                           header: "Company",
                           accessor: "name" as const,
-                          className: "font-semibold text-white",
+                          className: "font-semibold text-slate-900",
                           render: (_value, item) => (
                             <div>
                               <p>{item.name}</p>
-                              <p className="text-xs text-zinc-500">{item.symbol}</p>
+                              <p className="text-xs text-slate-500">{item.symbol}</p>
                             </div>
                           ),
                         },
                         {
                           header: "Price",
                           accessor: "price" as const,
-                          className: "font-mono text-zinc-200",
+                          className: "font-mono text-slate-800",
                         },
                         {
                           header: "Change",
                           accessor: "change" as const,
                           render: (value) => (
-                            <span className={Number(value) >= 0 ? "text-emerald-400" : "text-red-400"}>
+                            <span className={Number(value) >= 0 ? "text-emerald-600" : "text-red-600"}>
                               {Number(value) >= 0 ? "+" : ""}
                               {value}%
                             </span>
@@ -252,7 +252,7 @@ export default function DashboardPage() {
                         {
                           header: "Volume",
                           accessor: "volume" as const,
-                          className: "text-zinc-400",
+                          className: "text-slate-500",
                         },
                         {
                           header: "Bias",

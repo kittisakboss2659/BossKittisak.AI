@@ -15,11 +15,11 @@ const CATEGORIES: { key: string; title: string }[] = [
 function PickCard({ title, score, confidence, href }: { title: string; score: number; confidence: number; href: string }) {
   return (
     <div className="glass-card p-4">
-      <p className="text-sm text-zinc-400">{title}</p>
+      <p className="text-sm text-slate-500">{title}</p>
       <div className="mt-3 flex items-center justify-between">
         <div>
-          <p className="text-2xl font-bold text-white">AI Score {score}</p>
-          <p className="mt-1 text-xs text-zinc-500">Confidence {confidence}%</p>
+          <p className="text-2xl font-bold text-slate-900">AI Score {score}</p>
+          <p className="mt-1 text-xs text-slate-500">Confidence {confidence}%</p>
         </div>
         <div className="flex flex-col items-end gap-2">
           <Link href={href} className="rounded-full bg-gradient-to-r from-neon-pink to-neon-blue px-3 py-2 text-xs font-semibold text-white">
@@ -71,10 +71,10 @@ export function AIPicksPreview() {
         <div className="mb-6">
           <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-neon-blue">AI Picks</p>
           <h2 className="text-3xl font-bold sm:text-4xl">Top Opportunities</h2>
-          <p className="mt-2 text-zinc-400">Quick preview of AI top picks across categories.</p>
+          <p className="mt-2 text-slate-500">Quick preview of AI top picks across categories.</p>
         </div>
 
-        {error ? <p className="text-sm text-red-400">{error}</p> : null}
+        {error ? <p className="text-sm text-red-600">{error}</p> : null}
 
         {!loaded && !error ? (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">

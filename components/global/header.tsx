@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useTranslation, LanguageSwitcher } from "@/components/i18n/translation-provider";
+import { BrandMark } from "@/components/global/brand-mark";
 
 type SessionUser = { id: string; email: string | null; displayName: string | null };
 
@@ -47,17 +48,17 @@ export function GlobalHeader() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-black/70 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+    <div className="sticky top-0 z-50 px-3 pt-3 sm:px-4">
+      <header className="glass mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-3xl px-4 py-2.5 shadow-[0_8px_30px_rgba(15,23,42,0.08)] sm:px-6">
         <Link href="/" className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-neon-pink to-neon-blue text-sm font-semibold text-white">B</span>
-          <div className="flex flex-col leading-tight">
-            <span className="text-sm font-bold text-white">{t("brand.full")}</span>
-            <span className="text-xs text-zinc-400">{t("brand.tagline")}</span>
+          <BrandMark size={40} />
+          <div className="hidden flex-col leading-tight sm:flex">
+            <span className="text-sm font-extrabold text-slate-900">{t("brand.full")}</span>
+            <span className="text-xs font-medium text-slate-500">{t("brand.tagline")}</span>
           </div>
         </Link>
 
-        <nav className="hidden items-center gap-2 text-sm text-zinc-400 md:flex">
+        <nav className="hidden items-center gap-1 text-sm font-semibold text-slate-500 md:flex">
           {navItems.map((item) => {
             const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
@@ -65,8 +66,8 @@ export function GlobalHeader() {
                 key={item.label}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`rounded-full px-3 py-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-blue ${
-                  active ? "bg-white/10 text-white" : "hover:bg-white/5 hover:text-white"
+                className={`rounded-full px-3.5 py-2 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-purple ${
+                  active ? "gradient-brand text-white shadow-neon-pink" : "hover:bg-slate-900/[0.05] hover:text-slate-900"
                 }`}
               >
                 {item.label}
@@ -78,16 +79,16 @@ export function GlobalHeader() {
         <div className="flex items-center gap-3">
           <LanguageSwitcher />
           {sessionReady && user ? <>
-            <Link href="/dashboard" className="hidden max-w-40 truncate rounded-full px-3 py-2 text-sm text-zinc-300 hover:bg-white/5 hover:text-white sm:block">{user.displayName || user.email || t("auth.account")}</Link>
+            <Link href="/dashboard" className="hidden max-w-40 truncate rounded-full px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-900/[0.05] hover:text-slate-900 sm:block">{user.displayName || user.email || t("auth.account")}</Link>
             <form action="/api/auth/logout" method="post">
-              <button className="hidden rounded-full border border-white/10 px-3 py-2 text-sm text-zinc-300 hover:bg-white/5 hover:text-white sm:block" type="submit">{t("auth.signOut")}</button>
+              <button className="hidden rounded-full border border-slate-900/[0.08] px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-900/[0.05] hover:text-slate-900 sm:block" type="submit">{t("auth.signOut")}</button>
             </form>
           </> : sessionReady ? <>
-            <Link href="/login" className="hidden rounded-full px-3 py-2 text-sm text-zinc-300 hover:bg-white/5 hover:text-white sm:block">{t("auth.signIn")}</Link>
-            <Link href="/register" className="hidden rounded-full bg-gradient-to-r from-neon-pink to-neon-blue px-4 py-2 text-sm font-semibold text-white sm:block">{t("auth.getStarted")}</Link>
-          </> : <div className="hidden h-9 w-40 animate-pulse rounded-full bg-white/5 sm:block" aria-hidden="true" />}
+            <Link href="/login" className="hidden rounded-full px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-900/[0.05] hover:text-slate-900 sm:block">{t("auth.signIn")}</Link>
+            <Link href="/register" className="btn-gradient hidden rounded-full px-4 py-2 text-sm font-bold sm:block">{t("auth.getStarted")}</Link>
+          </> : <div className="hidden h-9 w-40 animate-pulse rounded-full bg-slate-900/[0.05] sm:block" aria-hidden="true" />}
         </div>
-      </div>
-    </header>
+      </header>
+    </div>
   );
 }

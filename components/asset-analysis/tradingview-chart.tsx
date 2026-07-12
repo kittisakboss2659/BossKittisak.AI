@@ -11,9 +11,9 @@ export function TradingViewChart({ symbol, name }: TradingViewChartProps) {
 
   return (
     <div className="glass-card overflow-hidden p-0">
-      <div className="border-b border-white/10 px-6 py-5">
-        <h3 className="text-lg font-semibold text-white">{t("asset.tradingViewChart")}</h3>
-        <p className="mt-1 text-sm text-zinc-400">{t("asset.chartSubtitle", { name })}</p>
+      <div className="border-b border-slate-900/[0.08] px-6 py-5">
+        <h3 className="text-lg font-semibold text-slate-900">{t("asset.tradingViewChart")}</h3>
+        <p className="mt-1 text-sm text-slate-500">{t("asset.chartSubtitle", { name })}</p>
       </div>
       <div className="h-[420px] w-full">
         <iframe

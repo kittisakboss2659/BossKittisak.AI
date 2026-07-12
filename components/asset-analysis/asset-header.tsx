@@ -16,8 +16,8 @@ export function AssetHeader({ name, symbol, category }: AssetHeaderProps) {
             <Sparkles className="h-4 w-4" />
             {category}
           </div>
-          <h1 className="mt-3 text-3xl font-semibold text-white sm:text-4xl">{name}</h1>
-          <p className="mt-2 text-sm text-zinc-400">{symbol.toUpperCase()}</p>
+          <h1 className="mt-3 text-3xl font-semibold text-slate-900 sm:text-4xl">{name}</h1>
+          <p className="mt-2 text-sm text-slate-500">{symbol.toUpperCase()}</p>
         </div>
       </div>
     </div>

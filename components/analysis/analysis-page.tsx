@@ -86,8 +86,8 @@ export function AnalysisPage() {
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <PageToolbar items={[{ label: t("nav.dashboard"), href: "/dashboard" }, { label: t("analysis.title"), href: "/analysis" }]} />
         <div className="mb-6">
-          <h1 className="text-3xl font-bold text-white">{t("analysis.title")}</h1>
-          <p className="mt-2 text-sm text-zinc-400">{t("analysis.searchPlaceholder")}</p>
+          <h1 className="text-3xl font-bold text-slate-900">{t("analysis.title")}</h1>
+          <p className="mt-2 text-sm text-slate-500">{t("analysis.searchPlaceholder")}</p>
         </div>
 
         <div className="mb-6">
@@ -96,20 +96,20 @@ export function AnalysisPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t("analysis.searchPlaceholder")}
-              className="w-full rounded-2xl border border-white/10 bg-white/3 px-4 py-3 text-sm text-white outline-none placeholder:text-zinc-500"
+              className="w-full rounded-2xl border border-slate-900/[0.08] bg-slate-900/[0.02] px-4 py-3 text-sm text-slate-900 outline-none placeholder:text-slate-500"
               data-search-input
             />
 
             {query && suggestions.length > 0 && (
-              <div className="absolute left-0 right-0 z-40 mt-2 rounded-xl bg-black/60 backdrop-blur p-2">
+              <div className="absolute left-0 right-0 z-40 mt-2 rounded-xl bg-slate-900/40 backdrop-blur p-2">
                 {suggestions.map((s) => (
-                  <button key={s.symbol} onClick={() => onPick(s)} className="w-full text-left rounded-md px-3 py-2 text-sm text-zinc-200 hover:bg-white/5">
+                  <button key={s.symbol} onClick={() => onPick(s)} className="w-full text-left rounded-md px-3 py-2 text-sm text-slate-800 hover:bg-slate-900/[0.04]">
                     <div className="flex items-center justify-between">
                       <div>
-                        <div className="font-semibold text-white">{s.symbol}</div>
-                        <div className="text-xs text-zinc-400">{s.name}</div>
+                        <div className="font-semibold text-slate-900">{s.symbol}</div>
+                        <div className="text-xs text-slate-500">{s.name}</div>
                       </div>
-                      <div className="text-xs text-zinc-500">{s.category}</div>
+                      <div className="text-xs text-slate-500">{s.category}</div>
                     </div>
                   </button>
                 ))}
@@ -118,7 +118,7 @@ export function AnalysisPage() {
           </div>
         </div>
 
-        {loading && <div className="text-zinc-400">{t("analysis.loading")}</div>}
+        {loading && <div className="text-slate-500">{t("analysis.loading")}</div>}
         {error && <div className="text-rose-400">{error}</div>}
 
         {analysis ? (
@@ -130,13 +130,13 @@ export function AnalysisPage() {
                 <div className="grid gap-6 lg:grid-cols-3">
                   <ScoreCard title={t("analysis.aiScore")} score={analysis.aiScore} label={t("asset.aiScoreLabel")} />
                   <div className="glass-card p-6">
-                    <p className="text-sm text-zinc-400">{t("analysis.aiConfidence")}</p>
-                    <p className="mt-2 text-2xl font-bold text-white">{analysis.confidence}%</p>
-                    <p className="mt-2 text-sm text-zinc-400">{t("analysis.recommendation")}: <span className="font-semibold text-white">{analysis.change > 2 ? t("analysis.recommendations.strongBuy") : analysis.change > 0 ? t("analysis.recommendations.buy") : analysis.change > -2 ? t("analysis.recommendations.hold") : analysis.change > -5 ? t("analysis.recommendations.reduce") : t("analysis.recommendations.sell")}</span></p>
+                    <p className="text-sm text-slate-500">{t("analysis.aiConfidence")}</p>
+                    <p className="mt-2 text-2xl font-bold text-slate-900">{analysis.confidence}%</p>
+                    <p className="mt-2 text-sm text-slate-500">{t("analysis.recommendation")}: <span className="font-semibold text-slate-900">{analysis.change > 2 ? t("analysis.recommendations.strongBuy") : analysis.change > 0 ? t("analysis.recommendations.buy") : analysis.change > -2 ? t("analysis.recommendations.hold") : analysis.change > -5 ? t("analysis.recommendations.reduce") : t("analysis.recommendations.sell")}</span></p>
                   </div>
                   <div className="glass-card p-6">
-                    <p className="text-sm text-zinc-400">{t("analysis.marketSentiment")}</p>
-                    <p className="mt-2 text-2xl font-bold text-white">{analysis.change > 0 ? "Bullish" : analysis.change < 0 ? "Bearish" : "Neutral"}</p>
+                    <p className="text-sm text-slate-500">{t("analysis.marketSentiment")}</p>
+                    <p className="mt-2 text-2xl font-bold text-slate-900">{analysis.change > 0 ? "Bullish" : analysis.change < 0 ? "Bearish" : "Neutral"}</p>
                   </div>
                 </div>
 
@@ -145,7 +145,7 @@ export function AnalysisPage() {
                 <div className="grid gap-6 lg:grid-cols-2">
                   <SupportResistanceCard supports={analysis.supports} resistances={analysis.resistances} />
                   <div className="glass-card p-6">
-                    <h3 className="text-lg font-semibold text-white">{t("analysis.technical")}</h3>
+                    <h3 className="text-lg font-semibold text-slate-900">{t("analysis.technical")}</h3>
                     <div className="mt-4">
                       <IndicatorsGrid indicators={analysis.indicators} />
                     </div>
@@ -153,7 +153,7 @@ export function AnalysisPage() {
                 </div>
 
                 <div>
-                  <h3 className="mb-3 text-lg font-semibold text-white">{t("analysis.newsSummary")}</h3>
+                  <h3 className="mb-3 text-lg font-semibold text-slate-900">{t("analysis.newsSummary")}</h3>
                   <NewsList items={analysis.news ?? []} />
                 </div>
               </div>
@@ -167,7 +167,7 @@ export function AnalysisPage() {
                   <button className="w-full rounded-2xl bg-gradient-to-r from-neon-pink to-neon-blue px-4 py-3 text-sm font-semibold text-white">{t("analysis.addToPortfolio")}</button>
                 </div>
 
-                <p className="text-xs leading-5 text-zinc-500">
+                <p className="text-xs leading-5 text-slate-500">
                   Boss Score™ v{analysis.methodologyVersion} · {analysis.dataQuality === "full" ? "Full" : "Partial"} data · computed {new Date(analysis.computedAt).toLocaleString("en-US")}
                   <br />
                   {analysis.disclosure}
@@ -176,7 +176,7 @@ export function AnalysisPage() {
             </div>
           </div>
         ) : (
-          <div className="text-zinc-500">{t("analysis.noData")}</div>
+          <div className="text-slate-500">{t("analysis.noData")}</div>
         )}
       </div>
     </div>

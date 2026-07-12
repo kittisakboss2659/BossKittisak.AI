@@ -33,7 +33,7 @@ export function Modal({ open, onClose, title, children }: ModalProps) {
   return (
     <div
       role="presentation"
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-white/80 p-4 backdrop-blur-sm"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -43,11 +43,11 @@ export function Modal({ open, onClose, title, children }: ModalProps) {
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-zinc-400 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-blue"
+          className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full border border-slate-900/[0.08] bg-slate-900/[0.03] text-slate-500 transition-colors hover:bg-slate-900/[0.06] hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-purple"
         >
           <X className="h-4 w-4" />
         </button>
-        {title && <h2 className="pr-8 text-lg font-semibold text-white">{title}</h2>}
+        {title && <h2 className="pr-8 text-lg font-semibold text-slate-900">{title}</h2>}
         <div className={title ? "mt-4" : ""}>{children}</div>
       </div>
     </div>

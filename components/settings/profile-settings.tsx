@@ -58,27 +58,27 @@ export function ProfileSettings() {
       <div className="mx-auto max-w-2xl">
         <PageToolbar items={[{ label: t("nav.dashboard"), href: "/dashboard" }, { label: t("nav.settings"), href: "/settings" }]} />
       </div>
-      <section className="mx-auto max-w-2xl rounded-3xl border border-white/10 bg-black/30 p-6 shadow-2xl backdrop-blur sm:p-8">
+      <section className="mx-auto max-w-2xl rounded-3xl border border-slate-900/[0.08] bg-white/80 p-6 shadow-2xl backdrop-blur sm:p-8">
         <p className="text-sm font-semibold uppercase tracking-[0.24em] text-neon-blue">{t("profile.eyebrow")}</p>
-        <h1 className="mt-2 text-3xl font-bold text-white">{t("profile.title")}</h1>
-        <p className="mt-2 text-sm leading-6 text-zinc-400">{t("profile.description")}</p>
+        <h1 className="mt-2 text-3xl font-bold text-slate-900">{t("profile.title")}</h1>
+        <p className="mt-2 text-sm leading-6 text-slate-500">{t("profile.description")}</p>
 
-        {!profile && !error ? <div className="mt-7 h-64 animate-pulse rounded-2xl bg-white/5" /> : null}
+        {!profile && !error ? <div className="mt-7 h-64 animate-pulse rounded-2xl bg-slate-900/[0.03]" /> : null}
         {profile ? <form onSubmit={submit} className="mt-7 space-y-5">
-          <label className="block text-sm text-zinc-300">{t("profile.email")}
-            <input disabled value={profile.email} className="mt-2 w-full rounded-xl border border-white/10 bg-white/[0.03] px-3 py-3 text-zinc-500" />
+          <label className="block text-sm text-slate-700">{t("profile.email")}
+            <input disabled value={profile.email} className="mt-2 w-full rounded-xl border border-slate-900/[0.08] bg-white/[0.03] px-3 py-3 text-slate-500" />
           </label>
-          <label className="block text-sm text-zinc-300">{t("profile.displayName")}
-            <input required maxLength={80} value={displayName} onChange={(event) => setDisplayName(event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-3 py-3 text-white outline-none focus:border-neon-blue" />
+          <label className="block text-sm text-slate-700">{t("profile.displayName")}
+            <input required maxLength={80} value={displayName} onChange={(event) => setDisplayName(event.target.value)} className="mt-2 w-full rounded-xl border border-slate-900/[0.08] bg-slate-900/[0.03] px-3 py-3 text-slate-900 outline-none focus:border-neon-blue" />
           </label>
-          <label className="block text-sm text-zinc-300">{t("profile.language")}
-            <select value={locale} onChange={(event) => setProfileLocale(event.target.value as "en" | "th")} className="mt-2 w-full rounded-xl border border-white/10 bg-[#07111a] px-3 py-3 text-white outline-none focus:border-neon-blue">
+          <label className="block text-sm text-slate-700">{t("profile.language")}
+            <select value={locale} onChange={(event) => setProfileLocale(event.target.value as "en" | "th")} className="mt-2 w-full rounded-xl border border-slate-900/[0.08] bg-[#f1f5f9] px-3 py-3 text-slate-900 outline-none focus:border-neon-blue">
               <option value="en">English</option>
               <option value="th">ไทย</option>
             </select>
           </label>
-          {error ? <p role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-200">{error}</p> : null}
-          {saved ? <p role="status" className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-100">{t("profile.saved")}</p> : null}
+          {error ? <p role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-600">{error}</p> : null}
+          {saved ? <p role="status" className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-700">{t("profile.saved")}</p> : null}
           <button disabled={submitting} className="rounded-xl bg-gradient-to-r from-neon-pink to-neon-blue px-5 py-3 text-sm font-semibold text-white disabled:opacity-60">{submitting ? t("profile.saving") : t("profile.save")}</button>
         </form> : null}
       </section>

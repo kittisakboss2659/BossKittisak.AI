@@ -26,16 +26,16 @@ function StatCard({ title, value, change }: { title: string; value: string; chan
 
   return (
     <div className="glass-card p-5">
-      <p className="text-sm text-zinc-400">{title}</p>
+      <p className="text-sm text-slate-500">{title}</p>
       <div className="mt-2 flex items-center gap-4">
-        <p className="text-2xl font-bold text-white">{value}</p>
+        <p className="text-2xl font-bold text-slate-900">{value}</p>
         <div className="flex items-center gap-2">
-          <span className={positive ? "text-emerald-400" : "text-red-400"}>
+          <span className={positive ? "text-emerald-600" : "text-red-600"}>
             {positive ? "+" : ""}
             {change}%
           </span>
           <span className={`rounded-full p-1 ${positive ? "bg-emerald-900/20" : "bg-red-900/20"}`}>
-            {positive ? <ArrowUp className="h-4 w-4 text-emerald-400" /> : <ArrowDown className="h-4 w-4 text-red-400" />}
+            {positive ? <ArrowUp className="h-4 w-4 text-emerald-600" /> : <ArrowDown className="h-4 w-4 text-red-600" />}
           </span>
         </div>
       </div>
@@ -78,10 +78,10 @@ export function LiveOverview() {
         <div className="mb-6">
           <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-neon-blue">Live Market Overview</p>
           <h2 className="text-3xl font-bold sm:text-4xl">Markets Live</h2>
-          <p className="mt-2 text-zinc-400">Real-time price snapshots across major assets.</p>
+          <p className="mt-2 text-slate-500">Real-time price snapshots across major assets.</p>
         </div>
 
-        {error ? <p className="text-sm text-red-400">{error}</p> : null}
+        {error ? <p className="text-sm text-red-600">{error}</p> : null}
 
         {!data && !error ? (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">

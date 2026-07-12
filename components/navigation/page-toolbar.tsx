@@ -21,13 +21,13 @@ export function PageToolbar({ items }: { items: Crumb[] }) {
   const { t } = useTranslation();
 
   return (
-    <div className="sticky top-0 z-40 mb-4 rounded-2xl border border-white/10 bg-background/80 px-3 py-2.5 backdrop-blur-xl">
+    <div className="sticky top-0 z-40 mb-4 rounded-2xl border border-slate-900/[0.08] bg-background/80 px-3 py-2.5 backdrop-blur-xl">
       <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={() => goBack(router)}
           aria-label={t("nav.back")}
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-zinc-300 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-blue"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-900/[0.08] bg-slate-900/[0.03] text-slate-700 transition-colors hover:bg-slate-900/[0.06] hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-purple"
         >
           <ArrowLeft className="h-4 w-4" />
         </button>
@@ -35,11 +35,11 @@ export function PageToolbar({ items }: { items: Crumb[] }) {
           type="button"
           onClick={() => router.push("/dashboard")}
           aria-label={t("nav.home")}
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-zinc-300 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-blue"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-900/[0.08] bg-slate-900/[0.03] text-slate-700 transition-colors hover:bg-slate-900/[0.06] hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-purple"
         >
           <Home className="h-4 w-4" />
         </button>
-        <span className="mx-1 h-4 w-px shrink-0 bg-white/10" aria-hidden="true" />
+        <span className="mx-1 h-4 w-px shrink-0 bg-slate-900/[0.05]" aria-hidden="true" />
         <Breadcrumbs items={items} />
       </div>
     </div>

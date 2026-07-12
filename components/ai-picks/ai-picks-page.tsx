@@ -97,14 +97,14 @@ export function AiPicksPage() {
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <PageToolbar items={[{ label: t("nav.dashboard"), href: "/dashboard" }, { label: t("aiPicks.title"), href: "/ai-picks" }]} />
         <div className="flex items-center justify-between">
-          <h1 className="text-2xl font-semibold text-white">{t("aiPicks.title")}</h1>
+          <h1 className="text-2xl font-semibold text-slate-900">{t("aiPicks.title")}</h1>
           <div className="flex items-center gap-3">
-            <div className="rounded-lg bg-white/5 p-1">
+            <div className="rounded-lg bg-slate-900/[0.03] p-1">
               {periods.map((p) => (
                 <button
                   key={p}
                   onClick={() => setPeriod(p)}
-                  className={`px-3 py-1 text-sm rounded-full font-medium ${period === p ? "bg-gradient-to-r from-neon-pink to-neon-blue text-white" : "text-zinc-400 hover:text-white"}`}
+                  className={`px-3 py-1 text-sm rounded-full font-medium ${period === p ? "bg-gradient-to-r from-neon-pink to-neon-blue text-white" : "text-slate-500 hover:text-slate-900"}`}
                 >
                   {p === "1d" ? t("aiPicks.period.today") : p === "7d" ? t("aiPicks.period.7d") : p === "30d" ? t("aiPicks.period.30d") : t("aiPicks.period.90d")}
                 </button>
@@ -119,13 +119,13 @@ export function AiPicksPage() {
 
         <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {loading && (
-            <div className="col-span-full text-center text-zinc-500">{t("aiPicks.loading")}</div>
+            <div className="col-span-full text-center text-slate-500">{t("aiPicks.loading")}</div>
           )}
 
           {error && <div className="col-span-full text-center text-rose-400">{error}</div>}
 
           {!loading && !error && picks[active].length === 0 && (
-            <div className="col-span-full text-center text-zinc-500">{t("aiPicks.noData")}</div>
+            <div className="col-span-full text-center text-slate-500">{t("aiPicks.noData")}</div>
           )}
 
           {!loading && !error && picks[active].map((p) => (

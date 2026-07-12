@@ -110,21 +110,21 @@ function AssetPageShell({ data }: { data: AssetAnalysisData }) {
             <RelatedAssetsList assets={data.relatedAssets} />
             <div className="glass-card flex flex-col justify-between p-6">
               <div>
-                <h3 className="text-lg font-semibold text-white">{t("asset.portfolioActionTitle")}</h3>
-                <p className="mt-3 text-sm leading-7 text-zinc-400">{t("asset.portfolioActionDescription")}</p>
+                <h3 className="text-lg font-semibold text-slate-900">{t("asset.portfolioActionTitle")}</h3>
+                <p className="mt-3 text-sm leading-7 text-slate-500">{t("asset.portfolioActionDescription")}</p>
               </div>
               <div className="flex items-center gap-3">
                 <button disabled={saving} onClick={addToWatchlist} className="mt-6 inline-flex w-fit items-center gap-2 rounded-2xl bg-gradient-to-r from-neon-pink to-neon-blue px-5 py-3 text-sm font-semibold text-white shadow-neon-pink transition-opacity hover:opacity-90 disabled:opacity-60">
                   {saving ? t("asset.saving") : t("asset.addToWatchlist")}
                   <ArrowRight className="h-4 w-4" />
                 </button>
-                {added && <div className="text-sm text-emerald-300">{t("asset.added")}</div>}
+                {added && <div className="text-sm text-emerald-600">{t("asset.added")}</div>}
               </div>
-              {saveError ? <p role="alert" className="mt-3 text-sm text-red-300">{saveError}</p> : null}
+              {saveError ? <p role="alert" className="mt-3 text-sm text-red-600">{saveError}</p> : null}
             </div>
           </div>
 
-          <p className="text-xs leading-5 text-zinc-500">
+          <p className="text-xs leading-5 text-slate-500">
             Boss Score™ v{data.methodologyVersion} · {data.dataQuality === "full" ? "Full" : "Partial"} data · computed {new Date(data.computedAt).toLocaleString("en-US")}
             <br />
             {data.disclosure}

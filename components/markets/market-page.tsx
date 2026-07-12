@@ -63,21 +63,21 @@ export default function MarketPage(){
     <div className="p-6">
       <PageToolbar items={[{ label: t("nav.dashboard"), href: "/dashboard" }, { label: t("markets.title"), href: "/markets" }]} />
       <div className="flex items-center justify-between mb-4">
-        <h1 className="text-2xl font-bold">{t('markets.title')}</h1>
+        <h1 className="text-2xl font-extrabold text-slate-900">{t('markets.title')}</h1>
         <div className="flex items-center gap-2">
           <label className="sr-only" htmlFor="markets-search">{t('markets.searchPlaceholder')}</label>
-          <input id="markets-search" data-search-input value={q} onChange={(e)=>setQ(e.target.value)} placeholder={t('markets.searchPlaceholder')} className="bg-[#07111a] border border-[#12202b] px-3 py-2 rounded-md text-sm" />
+          <input id="markets-search" data-search-input value={q} onChange={(e)=>setQ(e.target.value)} placeholder={t('markets.searchPlaceholder')} className="rounded-xl border border-slate-900/[0.08] bg-white px-3 py-2 text-sm font-medium text-slate-900 shadow-sm outline-none focus:border-neon-purple" />
         </div>
       </div>
 
       <div className="flex gap-2 mb-4 flex-wrap" role="tablist" aria-label={t('markets.title')}>
         {TABS.map(tb=> (
-          <button key={tb.key} onClick={()=>setTab(tb.key)} role="tab" aria-selected={tab===tb.key} className={`px-3 py-1 rounded-md text-sm ${tab===tb.key ? 'bg-[#0b8bff] text-black':'bg-[#081123] border border-[#1b2840]'}`}>{tb.label}</button>
+          <button key={tb.key} onClick={()=>setTab(tb.key)} role="tab" aria-selected={tab===tb.key} className={`rounded-full px-3.5 py-2 text-sm font-semibold transition-all ${tab===tb.key ? 'gradient-brand text-white shadow-neon-pink':'border border-slate-900/[0.08] bg-slate-900/[0.03] text-slate-600 hover:bg-slate-900/[0.06]'}`}>{tb.label}</button>
         ))}
       </div>
 
-      {loading && <div className="py-8 text-center text-gray-400">Loading markets...</div>}
-      {error && <div className="py-8 text-center text-red-400">{error}</div>}
+      {loading && <div className="py-8 text-center text-sm font-medium text-slate-500">Loading markets...</div>}
+      {error && <div className="py-8 text-center text-sm font-medium text-red-600">{error}</div>}
 
       {data && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

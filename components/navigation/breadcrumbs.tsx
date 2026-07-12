@@ -21,14 +21,14 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
         const isLast = index === items.length - 1;
         return (
           <span key={item.href} className="flex items-center gap-1.5">
-            {index > 0 && <ChevronRight className="h-3.5 w-3.5 shrink-0 text-zinc-600" aria-hidden="true" />}
+            {index > 0 && <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />}
             <Link
               href={item.href}
               aria-current={isLast ? "page" : undefined}
               className={
                 isLast
-                  ? "truncate font-medium text-white"
-                  : "truncate text-zinc-400 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-blue rounded"
+                  ? "truncate font-medium text-slate-900"
+                  : "truncate text-slate-500 transition-colors hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-purple rounded"
               }
             >
               {item.label}

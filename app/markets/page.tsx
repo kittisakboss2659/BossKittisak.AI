@@ -8,7 +8,8 @@ export const metadata = {
 
 export default function Page(){
   return (
-    <main className="min-h-screen bg-[#05060a] text-white">
+    <main className="relative min-h-screen bg-background text-slate-900">
+      <div className="pointer-events-none fixed inset-0 grid-bg opacity-60" />
       <div className="container mx-auto py-8">
         <MarketPage />
       </div>

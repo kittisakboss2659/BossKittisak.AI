@@ -47,20 +47,20 @@ export function AdminDashboard() {
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div>
         <p className="text-sm font-semibold uppercase tracking-[0.24em] text-neon-blue">Operations</p>
-        <h1 className="mt-2 text-3xl font-bold text-white">Admin Dashboard</h1>
-        <p className="mt-2 text-sm text-zinc-400">Private platform health and adoption overview.</p>
+        <h1 className="mt-2 text-3xl font-bold text-slate-900">Admin Dashboard</h1>
+        <p className="mt-2 text-sm text-slate-500">Private platform health and adoption overview.</p>
       </div>
       <div className="flex gap-3">
-        <Link href="/admin/integrations" className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold text-white hover:bg-white/10">
+        <Link href="/admin/integrations" className="inline-flex items-center gap-2 rounded-xl border border-slate-900/[0.08] bg-slate-900/[0.03] px-4 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-900/[0.06]">
           <Plug className="h-4 w-4" /> Integrations
         </Link>
-        <Link href="/admin/ai-settings" className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold text-white hover:bg-white/10">
+        <Link href="/admin/ai-settings" className="inline-flex items-center gap-2 rounded-xl border border-slate-900/[0.08] bg-slate-900/[0.03] px-4 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-900/[0.06]">
           <Sparkles className="h-4 w-4" /> AI Settings
         </Link>
       </div>
     </div>
-    {error ? <p role="alert" className="mt-6 rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-200">{error}</p> : null}
-    {!stats && !error ? <div className="mt-8 h-36 animate-pulse rounded-3xl bg-white/5" /> : null}
-    <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{cards.map(({ label, value, icon: Icon }) => <div key={label} className="glass-card p-5"><Icon className="h-5 w-5 text-neon-blue"/><p className="mt-5 text-sm text-zinc-400">{label}</p><p className="mt-1 text-3xl font-bold text-white">{value.toLocaleString()}</p></div>)}</div>
+    {error ? <p role="alert" className="mt-6 rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-600">{error}</p> : null}
+    {!stats && !error ? <div className="mt-8 h-36 animate-pulse rounded-3xl bg-slate-900/[0.03]" /> : null}
+    <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{cards.map(({ label, value, icon: Icon }) => <div key={label} className="glass-card p-5"><Icon className="h-5 w-5 text-neon-blue"/><p className="mt-5 text-sm text-slate-500">{label}</p><p className="mt-1 text-3xl font-bold text-slate-900">{value.toLocaleString()}</p></div>)}</div>
   </div></main>;
 }
