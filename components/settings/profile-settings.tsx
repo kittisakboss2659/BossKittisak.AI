@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { useTranslation } from "@/components/i18n/translation-provider";
+import { PageToolbar } from "@/components/navigation/page-toolbar";
 
 type Profile = { email: string; displayName: string; locale: "en" | "th"; createdAt: string };
 
@@ -54,6 +55,9 @@ export function ProfileSettings() {
 
   return (
     <main className="min-h-[calc(100vh-73px)] px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-2xl">
+        <PageToolbar items={[{ label: t("nav.dashboard"), href: "/dashboard" }, { label: t("nav.settings"), href: "/settings" }]} />
+      </div>
       <section className="mx-auto max-w-2xl rounded-3xl border border-white/10 bg-black/30 p-6 shadow-2xl backdrop-blur sm:p-8">
         <p className="text-sm font-semibold uppercase tracking-[0.24em] text-neon-blue">{t("profile.eyebrow")}</p>
         <h1 className="mt-2 text-3xl font-bold text-white">{t("profile.title")}</h1>

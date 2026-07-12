@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useTranslation } from "@/components/i18n/translation-provider";
+import { PageToolbar } from "@/components/navigation/page-toolbar";
 import { AssetHeader } from "@/components/asset-analysis/asset-header";
 import { ScoreCard } from "@/components/asset-analysis/score-card";
 import { SummaryCard } from "@/components/asset-analysis/summary-card";
@@ -83,6 +84,7 @@ export function AnalysisPage() {
     <div className="min-h-screen bg-background text-foreground">
       <div className="pointer-events-none fixed inset-0 grid-bg opacity-50" />
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <PageToolbar items={[{ label: t("nav.dashboard"), href: "/dashboard" }, { label: t("analysis.title"), href: "/analysis" }]} />
         <div className="mb-6">
           <h1 className="text-3xl font-bold text-white">{t("analysis.title")}</h1>
           <p className="mt-2 text-sm text-zinc-400">{t("analysis.searchPlaceholder")}</p>
@@ -95,6 +97,7 @@ export function AnalysisPage() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t("analysis.searchPlaceholder")}
               className="w-full rounded-2xl border border-white/10 bg-white/3 px-4 py-3 text-sm text-white outline-none placeholder:text-zinc-500"
+              data-search-input
             />
 
             {query && suggestions.length > 0 && (

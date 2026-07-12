@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Plus, Trash2 } from "lucide-react";
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { useTranslation } from "@/components/i18n/translation-provider";
+import { PageToolbar } from "@/components/navigation/page-toolbar";
 import { LedgerSection } from "@/components/portfolio/ledger-section";
 
 type WatchlistItem = {
@@ -110,6 +111,7 @@ export function PortfolioPage() {
   return (
     <main className="min-h-[calc(100vh-73px)] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-5xl space-y-8">
+        <PageToolbar items={[{ label: t("nav.dashboard"), href: "/dashboard" }, { label: t("portfolio.title"), href: "/portfolio" }]} />
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.24em] text-neon-blue">{t("portfolio.eyebrow")}</p>

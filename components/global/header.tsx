@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useTranslation, LanguageSwitcher } from "@/components/i18n/translation-provider";
 
@@ -8,6 +9,7 @@ type SessionUser = { id: string; email: string | null; displayName: string | nul
 
 export function GlobalHeader() {
   const { t } = useTranslation();
+  const pathname = usePathname();
   const [user, setUser] = useState<SessionUser | null>(null);
   const [sessionReady, setSessionReady] = useState(false);
 
@@ -56,11 +58,21 @@ export function GlobalHeader() {
         </Link>
 
         <nav className="hidden items-center gap-2 text-sm text-zinc-400 md:flex">
-          {navItems.map((item) => (
-            <Link key={item.label} href={item.href} className="rounded-full px-3 py-2 transition-colors hover:bg-white/5 hover:text-white">
-              {item.label}
-            </Link>
-          ))}
+          {navItems.map((item) => {
+            const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+            return (
+              <Link
+                key={item.label}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={`rounded-full px-3 py-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-blue ${
+                  active ? "bg-white/10 text-white" : "hover:bg-white/5 hover:text-white"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-3">

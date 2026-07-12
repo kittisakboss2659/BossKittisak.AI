@@ -30,6 +30,7 @@ export function DashboardTopNav() {
               onChange={(event) => setQuery(event.target.value)}
               className="w-full bg-transparent outline-none placeholder:text-zinc-500 sm:w-48"
               placeholder="Search assets"
+              data-search-input
             />
           </form>
           <button onClick={() => router.push("/ai-picks")} className="flex items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-3 text-zinc-300 transition-colors hover:text-white" aria-label="View AI picks">

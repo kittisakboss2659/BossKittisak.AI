@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { Send } from "lucide-react";
 import { useTranslation } from "@/components/i18n/translation-provider";
+import { PageToolbar } from "@/components/navigation/page-toolbar";
 
 type ChatTurn = { role: "user" | "model"; text: string };
 
@@ -50,6 +51,7 @@ export function AIChatPage() {
 
       <div className="relative mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
         <div className="space-y-6">
+          <PageToolbar items={[{ label: t("nav.dashboard"), href: "/dashboard" }, { label: t("aiChat.title"), href: "/ai-chat" }]} />
           <div>
             <h1 className="text-2xl font-bold text-white">{t("aiChat.title")}</h1>
             <p className="mt-2 text-sm text-zinc-400">{t("aiChat.subtitle")}</p>

@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import AssetCard, { type MarketAsset } from "./asset-card";
 import { useTranslation } from "../i18n/translation-provider";
+import { PageToolbar } from "@/components/navigation/page-toolbar";
 
 const TABS = [
   { key: 'crypto', label: 'Crypto' },
@@ -60,11 +61,12 @@ export default function MarketPage(){
 
   return (
     <div className="p-6">
+      <PageToolbar items={[{ label: t("nav.dashboard"), href: "/dashboard" }, { label: t("markets.title"), href: "/markets" }]} />
       <div className="flex items-center justify-between mb-4">
         <h1 className="text-2xl font-bold">{t('markets.title')}</h1>
         <div className="flex items-center gap-2">
           <label className="sr-only" htmlFor="markets-search">{t('markets.searchPlaceholder')}</label>
-          <input id="markets-search" value={q} onChange={(e)=>setQ(e.target.value)} placeholder={t('markets.searchPlaceholder')} className="bg-[#07111a] border border-[#12202b] px-3 py-2 rounded-md text-sm" />
+          <input id="markets-search" data-search-input value={q} onChange={(e)=>setQ(e.target.value)} placeholder={t('markets.searchPlaceholder')} className="bg-[#07111a] border border-[#12202b] px-3 py-2 rounded-md text-sm" />
         </div>
       </div>
 

@@ -11,6 +11,11 @@ export const translations = {
       aiChat: "Boss AI Chat",
       portfolio: "Portfolio",
       news: "News",
+      settings: "Settings",
+      back: "Back",
+      home: "Home",
+      admin: "Admin",
+      breadcrumbLabel: "Breadcrumb",
     },
     auth: {
       account: "Account",
@@ -405,6 +410,11 @@ export const translations = {
       aiChat: "Boss AI แชท",
       portfolio: "พอร์ตโฟลิโอ",
       news: "ข่าว",
+      settings: "ตั้งค่า",
+      back: "ย้อนกลับ",
+      home: "หน้าหลัก",
+      admin: "ผู้ดูแลระบบ",
+      breadcrumbLabel: "เส้นทางนำทาง",
     },
     auth: {
       account: "บัญชี",

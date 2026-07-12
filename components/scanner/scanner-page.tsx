@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useTranslation } from "@/components/i18n/translation-provider";
+import { PageToolbar } from "@/components/navigation/page-toolbar";
 import { PickCard } from "./pick-card";
 
 type Pick = {
@@ -84,6 +85,7 @@ export function ScannerPage() {
     <div className="min-h-screen bg-background text-foreground">
       <div className="pointer-events-none fixed inset-0 grid-bg opacity-50" />
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <PageToolbar items={[{ label: t("nav.dashboard"), href: "/dashboard" }, { label: t("scanner.title"), href: "/scanner" }]} />
         <div className="mb-6 flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-bold text-white">{t("scanner.title")}</h1>

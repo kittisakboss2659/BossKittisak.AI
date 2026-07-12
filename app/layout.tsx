@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { TranslationProvider } from "@/components/i18n/translation-provider";
 import { GlobalHeader } from "@/components/global/header";
+import { MobileBottomNav } from "@/components/navigation/mobile-bottom-nav";
+import { GlobalKeyboardShortcuts } from "@/components/navigation/keyboard-shortcuts";
 
 export const metadata: Metadata = {
   title: "Boss AI — AI Investment Intelligence",
@@ -34,7 +36,9 @@ export default function RootLayout({
         </a>
         <TranslationProvider>
           <GlobalHeader />
-          <div id="main-content">{children}</div>
+          <div id="main-content" className="pb-16 md:pb-0">{children}</div>
+          <MobileBottomNav />
+          <GlobalKeyboardShortcuts />
         </TranslationProvider>
       </body>
     </html>

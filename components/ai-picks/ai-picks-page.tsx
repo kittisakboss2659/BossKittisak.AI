@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslation } from "@/components/i18n/translation-provider";
+import { PageToolbar } from "@/components/navigation/page-toolbar";
 import { Tabs } from "./tabs";
 import { PickCard } from "./pick-card";
 
@@ -94,6 +95,7 @@ export function AiPicksPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <PageToolbar items={[{ label: t("nav.dashboard"), href: "/dashboard" }, { label: t("aiPicks.title"), href: "/ai-picks" }]} />
         <div className="flex items-center justify-between">
           <h1 className="text-2xl font-semibold text-white">{t("aiPicks.title")}</h1>
           <div className="flex items-center gap-3">

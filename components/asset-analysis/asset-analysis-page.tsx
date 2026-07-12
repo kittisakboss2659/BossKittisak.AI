@@ -13,6 +13,7 @@ import { SummaryCard } from "@/components/asset-analysis/summary-card";
 import { SupportResistanceCard } from "@/components/asset-analysis/support-resistance-card";
 import { TradingViewChart } from "@/components/asset-analysis/tradingview-chart";
 import { useTranslation } from "@/components/i18n/translation-provider";
+import { PageToolbar } from "@/components/navigation/page-toolbar";
 import type { AssetAnalysisData } from "@/lib/asset-analysis";
 
 function AssetPageShell({ data }: { data: AssetAnalysisData }) {
@@ -58,6 +59,13 @@ function AssetPageShell({ data }: { data: AssetAnalysisData }) {
 
       <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
         <div className="space-y-6">
+          <PageToolbar
+            items={[
+              { label: t("nav.dashboard"), href: "/dashboard" },
+              { label: t("nav.markets"), href: "/markets" },
+              { label: data.name, href: `/asset/${data.symbol}` },
+            ]}
+          />
           <AssetHeader
             name={data.name}
             symbol={data.symbol}

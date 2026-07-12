@@ -3,6 +3,7 @@
 import { CheckCircle2, XCircle } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "@/components/i18n/translation-provider";
+import { PageToolbar } from "@/components/navigation/page-toolbar";
 
 type IntegrationStatus = {
   id: string;
@@ -32,6 +33,13 @@ export function IntegrationsDashboard() {
   return (
     <main className="min-h-[calc(100vh-73px)] px-4 py-10 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-5xl">
+        <PageToolbar
+          items={[
+            { label: t("nav.dashboard"), href: "/dashboard" },
+            { label: t("nav.admin"), href: "/admin" },
+            { label: t("adminIntegrations.title"), href: "/admin/integrations" },
+          ]}
+        />
         <p className="text-sm font-semibold uppercase tracking-[0.24em] text-neon-blue">Operations · Super Admin</p>
         <h1 className="mt-2 text-3xl font-bold text-white">{t("adminIntegrations.title")}</h1>
         <p className="mt-2 text-sm text-zinc-400">{t("adminIntegrations.subtitle")}</p>

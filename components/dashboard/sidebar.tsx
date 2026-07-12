@@ -2,19 +2,21 @@
 
 import { BarChart3, BellRing, Compass, Home, LayoutGrid, Settings, Sparkles, Wallet } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useTranslation } from "@/components/i18n/translation-provider";
 
 export function DashboardSidebar() {
   const { t } = useTranslation();
+  const pathname = usePathname();
 
   const navItems = [
-    { label: t("sidebar.overview"), href: "/dashboard", icon: LayoutGrid, active: true },
-    { label: t("sidebar.markets"), href: "/markets", icon: BarChart3, active: false },
-    { label: t("sidebar.aiPicks"), href: "/ai-picks", icon: Sparkles, active: false },
-    { label: t("sidebar.watchlist"), href: "/scanner", icon: Compass, active: false },
-    { label: t("sidebar.portfolio"), href: "/portfolio", icon: Wallet, active: false },
-    { label: t("sidebar.alerts"), href: "/ai-picks", icon: BellRing, active: false },
-    { label: t("sidebar.settings"), href: "/settings", icon: Settings, active: false },
+    { label: t("sidebar.overview"), href: "/dashboard", icon: LayoutGrid },
+    { label: t("sidebar.markets"), href: "/markets", icon: BarChart3 },
+    { label: t("sidebar.aiPicks"), href: "/ai-picks", icon: Sparkles },
+    { label: t("sidebar.watchlist"), href: "/scanner", icon: Compass },
+    { label: t("sidebar.portfolio"), href: "/portfolio", icon: Wallet },
+    { label: t("sidebar.alerts"), href: "/ai-picks", icon: BellRing },
+    { label: t("sidebar.settings"), href: "/settings", icon: Settings },
   ];
 
   return (
@@ -37,13 +39,15 @@ export function DashboardSidebar() {
       <nav className="mt-8 space-y-2">
         {navItems.map((item) => {
           const Icon = item.icon;
+          const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
 
           return (
             <Link
               key={item.label}
               href={item.href}
-              className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-sm transition-all ${
-                item.active
+              aria-current={active ? "page" : undefined}
+              className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-blue ${
+                active
                   ? "bg-gradient-to-r from-neon-pink/20 to-neon-blue/20 text-white"
                   : "text-zinc-400 hover:bg-white/5 hover:text-white"
               }`}
