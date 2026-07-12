@@ -3,7 +3,12 @@ import { GoogleGenAI, ApiError, type Schema } from "@google/genai";
 import { aiHealthTracker } from "@/lib/ai/health";
 import { logger } from "@/lib/logger";
 
-const GEMINI_MODEL = "gemini-2.5-flash";
+// Default model, overridable via GEMINI_MODEL without a code deploy — Google
+// periodically retires older model IDs for new projects/API keys (e.g.
+// gemini-2.5-flash returning "no longer available to new users" as of this
+// writing), so a hardcoded-only constant meant every retirement required a
+// redeploy. gemini-3.5-flash is the current stable/GA low-latency model.
+export const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash";
 const REQUEST_TIMEOUT_MS = 15_000;
 const MAX_RETRIES = 2;
 const BASE_BACKOFF_MS = 500;

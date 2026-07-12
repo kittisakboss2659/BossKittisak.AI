@@ -15,7 +15,7 @@ Live status for every integration in a running deployment is visible at
 - **Unlocks:** Generative Asset Summary/Bull-Bear/Risk/Catalyst narratives on
   every asset page, Boss AI Chat (`/ai-chat`), and the Portfolio AI Advisor
   narrative layer on `/portfolio`.
-- **Env var:** `GEMINI_API_KEY` (Google Gemini 2.5 Flash, has a free tier)
+- **Env var:** `GEMINI_API_KEY` (Google Gemini, has a free tier; model defaults to `gemini-3.5-flash`, overridable via `GEMINI_MODEL` — see `docs/AI_INTEGRATION.md`)
 - **Current behavior without it:** `getAIProvider()` returns a provider whose
   every method falls back to a **deterministic** result built entirely from
   real, already-computed numbers (Boss Score, confidence, risk, allocation,

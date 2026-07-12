@@ -70,7 +70,7 @@ Prisma, SQLite, NextAuth, and application-managed bcrypt password flows were rem
 - TradingView
 - CoinGecko API
 - Yahoo Finance (unofficial) for equities/forex/commodities
-- Google Gemini 2.5 Flash (implemented — see `docs/AI_INTEGRATION.md`)
+- Google Gemini (implemented — default model `gemini-3.5-flash`, overridable via `GEMINI_MODEL`; see `docs/AI_INTEGRATION.md`)
 - Licensed news provider (not yet integrated — schema/UI ready, dormant until `NEWS_API_KEY` is set)
 
 ## Completed Features
@@ -140,7 +140,7 @@ Anonymous connection and protection tests pass. Positive registration, confirmat
 
 ### AI Integration Sprint
 
-- Gemini 2.5 Flash provider (`lib/integrations/ai-provider.ts`) behind the same interface/factory pattern as every other integration — retry, timeout, rate-limit backoff, structured JSON output (`lib/ai/gemini-client.ts`), prompt/context builders, in-memory response cache
+- Gemini provider (`lib/integrations/ai-provider.ts`) behind the same interface/factory pattern as every other integration — retry, timeout, rate-limit backoff, structured JSON output (`lib/ai/gemini-client.ts`), prompt/context builders, in-memory response cache, model configurable via `GEMINI_MODEL`
 - Deterministic-fallback narratives for every AI capability — never a fabricated response when Gemini is unconfigured or fails
 - Fixed a real pre-existing bug: Asset Analysis's "Latest News" and "Related Assets" sections were rendering hardcoded fabricated headlines and static fake prices; now wired to the real `NewsProvider` abstraction (empty/honest state until `NEWS_API_KEY` is set) and live-fetched prices
 - Asset Analysis pages now show a Gemini-generated Summary/Bull Case/Bear Case/Risks/Catalysts/Recommendation narrative, with a deterministic Boss-Score-derived fallback
@@ -229,7 +229,7 @@ proxy.ts               Next.js 16 session refresh and optimistic route guard
 - **CoinGecko:** Some crypto market data. Needs production key, validation, caching, quotas, and commercial-plan review.
 - **Yahoo Finance:** Current prototype stock/ETF/gold/forex chart data. Unofficial endpoint; commercial suitability must be resolved.
 - **TradingView:** Embedded charts. Symbol mappings, CSP, responsiveness, and commercial terms require launch review.
-- **Google Gemini 2.5 Flash:** Implemented. Server-only, grounded (real data only, schema-validated structured JSON output), deterministic fallback on failure, rate-limited, cached. See `docs/AI_INTEGRATION.md`.
+- **Google Gemini:** Implemented (default model `gemini-3.5-flash`, overridable via `GEMINI_MODEL`). Server-only, grounded (real data only, schema-validated structured JSON output), deterministic fallback on failure, rate-limited, cached. See `docs/AI_INTEGRATION.md`.
 - **Vercel:** Deployment target. Production variables, previews, monitoring, and operational procedures remain pending.
 
 ## Sprint Roadmap

@@ -3,6 +3,7 @@ import { requireSuperAdminApi } from "@/lib/auth/rbac";
 import { isAIConfigured } from "@/lib/integrations/ai-provider";
 import { aiHealthTracker } from "@/lib/ai/health";
 import { aiResponseCache } from "@/lib/ai/cache";
+import { GEMINI_MODEL } from "@/lib/ai/gemini-client";
 
 /** Real, in-process telemetry only — no fabricated usage figures. Counters
  * reset on every deploy/restart (see lib/ai/health.ts); this is an
@@ -17,7 +18,7 @@ export async function GET() {
   return NextResponse.json(
     {
       configured: isAIConfigured(),
-      provider: "gemini-2.5-flash",
+      provider: GEMINI_MODEL,
       health,
       cache: {
         size: aiResponseCache.size,

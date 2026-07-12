@@ -1,4 +1,6 @@
-# AI Integration (Google Gemini 2.5 Flash)
+# AI Integration (Google Gemini)
+
+Default model: `gemini-3.5-flash` (current stable/GA low-latency model as of this writing), overridable via the `GEMINI_MODEL` env var without a redeploy — see `lib/ai/gemini-client.ts`. Google periodically retires older model IDs for new API keys/projects (this happened to `gemini-2.5-flash` in production), so the model is deliberately not hardcoded-only.
 
 ## Architecture
 

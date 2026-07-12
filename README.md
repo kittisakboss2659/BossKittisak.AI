@@ -4,7 +4,7 @@ AI-assisted investment-intelligence platform: real-time crypto/stock/forex marke
 
 ## Stack
 
-Next.js 16 (App Router, Turbopack) · React 19 · TypeScript (strict) · Tailwind CSS 4 · Supabase (Auth, Postgres, RLS) · Google Gemini 2.5 Flash (optional, degrades gracefully) · Vitest + Playwright.
+Next.js 16 (App Router, Turbopack) · React 19 · TypeScript (strict) · Tailwind CSS 4 · Supabase (Auth, Postgres, RLS) · Google Gemini (optional, degrades gracefully) · Vitest + Playwright.
 
 ## Getting Started
 
