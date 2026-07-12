@@ -1,9 +1,11 @@
 import "server-only";
 import { z } from "zod";
+import { Type, type Schema } from "@google/genai";
 import { callGeminiJson, GeminiError } from "@/lib/ai/gemini-client";
 import { buildAssetAnalysisPrompt, buildChatPrompt, buildPortfolioAdvisorPrompt } from "@/lib/ai/prompt-builder";
 import { aiResponseCache, hashKey } from "@/lib/ai/cache";
 import { aiHealthTracker } from "@/lib/ai/health";
+import { logger } from "@/lib/logger";
 import type {
   AIProvider,
   AssetAnalysisContext,
@@ -35,36 +37,40 @@ const portfolioNarrativeSchema = z.object({
   reasoning: z.string(),
 });
 
-const GEMINI_ASSET_SCHEMA = {
-  type: "object",
+// `Schema.type` requires the SDK's `Type` enum ("OBJECT", "STRING", ...),
+// NOT lowercase JSON-Schema-style strings — Gemini's API rejects the whole
+// request with a 400 if this doesn't match, which is what silently broke
+// every AI Chat / narrative call in production (see lib/ai/gemini-client.ts).
+export const GEMINI_ASSET_SCHEMA: Schema = {
+  type: Type.OBJECT,
   properties: {
-    summary: { type: "string" },
-    bullCase: { type: "array", items: { type: "string" } },
-    bearCase: { type: "array", items: { type: "string" } },
-    risks: { type: "array", items: { type: "string" } },
-    catalysts: { type: "array", items: { type: "string" } },
-    recommendation: { type: "string" },
-    confidence: { type: "number" },
-    reasoning: { type: "string" },
+    summary: { type: Type.STRING },
+    bullCase: { type: Type.ARRAY, items: { type: Type.STRING } },
+    bearCase: { type: Type.ARRAY, items: { type: Type.STRING } },
+    risks: { type: Type.ARRAY, items: { type: Type.STRING } },
+    catalysts: { type: Type.ARRAY, items: { type: Type.STRING } },
+    recommendation: { type: Type.STRING },
+    confidence: { type: Type.NUMBER },
+    reasoning: { type: Type.STRING },
   },
   required: ["summary", "bullCase", "bearCase", "risks", "catalysts", "recommendation", "confidence", "reasoning"],
 };
 
-const GEMINI_PORTFOLIO_SCHEMA = {
-  type: "object",
+export const GEMINI_PORTFOLIO_SCHEMA: Schema = {
+  type: Type.OBJECT,
   properties: {
-    summary: { type: "string" },
-    diversification: { type: "string" },
-    concentrationWarning: { type: "string", nullable: true },
-    rebalancingSuggestions: { type: "array", items: { type: "string" } },
-    reasoning: { type: "string" },
+    summary: { type: Type.STRING },
+    diversification: { type: Type.STRING },
+    concentrationWarning: { type: Type.STRING, nullable: true },
+    rebalancingSuggestions: { type: Type.ARRAY, items: { type: Type.STRING } },
+    reasoning: { type: Type.STRING },
   },
   required: ["summary", "diversification", "concentrationWarning", "rebalancingSuggestions", "reasoning"],
 };
 
-const GEMINI_CHAT_SCHEMA = {
-  type: "object",
-  properties: { reply: { type: "string" } },
+export const GEMINI_CHAT_SCHEMA: Schema = {
+  type: Type.OBJECT,
+  properties: { reply: { type: Type.STRING } },
   required: ["reply"],
 };
 
@@ -122,6 +128,7 @@ class GeminiProvider implements AIProvider {
       return { narrative, available: true, provider: this.id };
     } catch (error) {
       const message = error instanceof Error ? error.message : "Unknown Gemini error";
+      logger.error("Asset narrative generation failed, using deterministic fallback", { symbol: context.symbol, message });
       return { narrative: buildDeterministicAssetNarrative(context), available: false, provider: "deterministic-fallback", error: message };
     }
   }
@@ -147,6 +154,7 @@ class GeminiProvider implements AIProvider {
     } catch (error) {
       const message = error instanceof GeminiError || error instanceof Error ? error.message : "Unknown Gemini error";
       aiHealthTracker.recordError(message);
+      logger.error("Boss AI Chat call failed, returning unavailable message", { message });
       return {
         text: "Boss AI Chat is temporarily unavailable (the AI provider could not be reached). Please try again shortly — no answer was generated.",
         available: false,
@@ -172,6 +180,7 @@ class GeminiProvider implements AIProvider {
       return { narrative, available: true, provider: this.id };
     } catch (error) {
       const message = error instanceof Error ? error.message : "Unknown Gemini error";
+      logger.error("Portfolio narrative generation failed, using deterministic fallback", { message });
       return { narrative: buildDeterministicPortfolioNarrative(context), available: false, provider: "deterministic-fallback", error: message };
     }
   }

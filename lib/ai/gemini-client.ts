@@ -1,6 +1,7 @@
 import "server-only";
-import { GoogleGenAI, ApiError } from "@google/genai";
+import { GoogleGenAI, ApiError, type Schema } from "@google/genai";
 import { aiHealthTracker } from "@/lib/ai/health";
+import { logger } from "@/lib/logger";
 
 const GEMINI_MODEL = "gemini-2.5-flash";
 const REQUEST_TIMEOUT_MS = 15_000;
@@ -35,11 +36,15 @@ function getClient(apiKey: string): GoogleGenAI {
 }
 
 /** Low-level Gemini 2.5 Flash call via the official `@google/genai` SDK:
- * structured JSON output via `responseSchema`, bounded retry with
- * exponential backoff on HTTP 429/5xx (via the SDK's own `ApiError.status`)
- * and on a client-side timeout, and a hard request timeout enforced both by
- * the SDK's `httpOptions.timeout` and a matching `AbortController`. Throws
- * on exhausted retries or a non-retryable failure — callers
+ * structured JSON output via `responseSchema` (typed as the SDK's real
+ * `Schema`, not a loose object — a mismatched shape here is a 400 from
+ * Google on every call, which is exactly what caused this feature to be
+ * completely broken in production despite a valid API key), bounded retry
+ * with exponential backoff on HTTP 429/5xx (via the SDK's own
+ * `ApiError.status`) and on a client-side timeout, and a hard request
+ * timeout enforced both by the SDK's `httpOptions.timeout` and a matching
+ * `AbortController`. Every failure is logged via `lib/logger.ts` (so it's
+ * visible in Vercel's function logs / any log drain), then thrown — callers
  * (lib/integrations/ai-provider.ts) are responsible for catching this and
  * falling back to a deterministic result, never fabricating a substitute AI
  * response. */
@@ -47,7 +52,7 @@ export async function callGeminiJson<T>(params: {
   apiKey: string;
   systemInstruction: string;
   contents: GeminiContentPart[];
-  responseSchema: Record<string, unknown>;
+  responseSchema: Schema;
 }): Promise<T> {
   const { apiKey, systemInstruction, contents, responseSchema } = params;
   const client = getClient(apiKey);
@@ -111,5 +116,6 @@ export async function callGeminiJson<T>(params: {
 
   const message = lastError instanceof Error ? lastError.message : "Unknown Gemini error";
   aiHealthTracker.recordError(message);
+  logger.error("Gemini call failed after retries", { message, attempts: MAX_RETRIES + 1 });
   throw lastError instanceof Error ? lastError : new GeminiError(message, false);
 }
